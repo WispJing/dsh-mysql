@@ -1,0 +1,22 @@
+node_modules/
+*.tgz
+*.log
+.DS_Store
+
+# Editor and IDE state.
+.idea/
+.vscode/
+*.iml
+
+# Local environment and test output.
+.env
+.env.*
+coverage/
+
+# Local agent workflow artifacts; do not commit.
+.agents/
+openspec/
+
+# Scratch space for the isolated DSH 0.2 acceptance runs (throwaway DSH_HOME,
+# browser profile, smoke logs); never part of the package.
+.tmp/
