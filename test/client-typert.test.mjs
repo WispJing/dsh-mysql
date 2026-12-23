@@ -295,4 +295,27 @@ await testAsync('缺少 slots / remote 服务时 apply() 保持惰性且不抛�
   await materialized.apply(noMount)
 })
 
+test('旧版本遗留的同名 style 标签会被回写为当前 CSS（热更新不退化）', () => {
+  const stale = { dataset: { pluginCss: 'dsh-mysql/client.css' }, textContent: '.dsh-mysql-panel{color:red}' }
+  const appended = []
+  const prevDocument = globalThis.document
+  globalThis.document = {
+    querySelector: (selector) => (selector.includes('dsh-mysql/client.css') ? stale : null),
+    createElement: () => ({ dataset: {}, textContent: '' }),
+    head: { appendChild: (tag) => appended.push(tag) },
+  }
+  try {
+    bootEntries[0].factory((specifier) => {
+      if (specifier === 'react') return reactStub
+      throw new Error(`client bundle required an unresolved specifier: ${specifier}`)
+    })
+    assert.ok(stale.textContent.includes('.dsh-mysql-switch'), '会话开关样式必须回写到遗留标签')
+    assert.ok(stale.textContent.includes('.dsh-mysql-defaults-row'), '新会话默认行样式必须回写到遗留标签')
+    assert.equal(appended.length, 0, '已有同名标签时不应重复插入 style')
+  } finally {
+    if (prevDocument === undefined) delete globalThis.document
+    else globalThis.document = prevDocument
+  }
+})
+
 console.log('\n全部通过：' + passed + ' 组断言')
