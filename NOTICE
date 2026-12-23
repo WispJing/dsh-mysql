@@ -1,6 +1,9 @@
 dsh-mysql
 Copyright (c) 2026 dsh-mysql contributors
 
+This project is licensed under the GNU Affero General Public License v3.0 only
+(SPDX: AGPL-3.0-only). The full license text is in LICENSE.
+
 This product depends on the following open-source software:
 
 - mysql2 (https://github.com/sidorares/node-mysql2) — MIT License
